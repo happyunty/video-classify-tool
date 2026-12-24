@@ -1191,7 +1191,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
       <label style="flex:1;min-width:240px;border:2px solid #334155;border-radius:12px;padding:14px;cursor:pointer">
         <input type="radio" name="modeRadio" value="classify" checked>
         <strong style="font-size:18px">分类模式</strong>
-        <div style="margin-top:6px;line-height:1.7">按演员名分文件夹，文件名不变。<br>存放：演员名/原文件（如 桃乃木かな/IPZZ-293.mp4）<br>多人出演点选归属，查不到留在原地。</div>
+        <div style="margin-top:6px;line-height:1.7">按演员名分文件夹，文件名不变。<br>存放：演员名/原文件（如 演员甲/ABC-123.mp4）<br>多人出演点选归属，查不到留在原地。</div>
       </label>
       <label style="flex:1;min-width:240px;border:2px solid #334155;border-radius:12px;padding:14px;cursor:pointer">
         <input type="radio" name="modeRadio" value="rename">

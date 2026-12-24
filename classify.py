@@ -121,7 +121,7 @@ RE_FC2 = re.compile(
     re.IGNORECASE,
 )
 
-# 带分隔符的标准番号（如 ABC-123、abc_123、abc 123、IPZZ-163-CD1、mide_974_720p）
+# 带分隔符的标准番号（如 ABC-123、abc_123、abc 123、ABC-123-CD1、abc_123_720p）
 RE_STANDARD_SEP = re.compile(
     r"(?<![A-Za-z0-9])([A-Za-z]{2,5})[-_\s]+(\d{3,5})(?![0-9]|[pPkK](?![A-Za-z]))",
     re.IGNORECASE,
@@ -157,18 +157,18 @@ def normalize_actress_name(name: str) -> str:
 
 
 # ---- 联网查询（lookup_online）配置 ----
-# 来源等级（2026-12-23 实测，见 README「联网查询」一节）：
+# 来源等级（实测，见 README「联网查询」一节）：
 #   FANZA/DMM 官方商品页：加拿大 IP 被地区限制（mono 跳
 #     special.fanza.jp/not-available-in-your-region）+ 年龄验证页拦截，
 #     程序无法直达；DMM 官方 API 需注册 api_id + affiliate_id（未注册）。
-#   主查：JavBus 作品数据库（2026-12-23 Allen 定版升主查；番号直达
+#   主查：JavBus 作品数据库（番号直达
 #     详情页、每番号只 1 次请求；
-#     2026-12-23 实测连续 15 个番号全部 200、无登录/验证/限流，
+#     实测连续 15 个番号全部 200、无登录/验证/限流，
 #     日文演员名与 Seesaa 一致、多人全列，發行日期与 Seesaa
 #     配信開始日同口径（5 个对照番号日期逐日一致，无跨月漂移）。
 #     注：该站本身是磁力链接分享站，只取其作品元数据；
 #     请求固定用站点繁体中文界面语言 zh-TW（ja 语言跳年龄验证页）；
-#     备用域名自动切换（2026-12-23 Allen 批准）：javbus.com →
+#     备用域名自动切换：javbus.com →
 #     javbus.casa → busfan.casa → cdnbus.casa → dmmsee.casa
 #     （站方公告的防屏蔽镜像，20 番号×5 域名实测全部 20/20、
 #     解析一致）。某域名连接失败/超时、403、429 或跳验证页时，
@@ -180,7 +180,7 @@ def normalize_actress_name(name: str) -> str:
 #     配信開始日；wiki 类数据库，数据源自 FANZA 商品信息；
 #     不限量兜底）。
 #   第三：JavDB 作品数据库（日文名为主、偶有繁体/旧艺名写法；
-#     2026-12-23 实测访客约 5 个番号/10 次请求后搜索跳登录页，
+#     实测访客约 5 个番号/10 次请求后搜索跳登录页，
 #     等 75 秒未恢复；跳登录时自动放弃不绕过，且本次运行内不再
 #     重试 JavDB，免得每个番号白等一次请求。日期为发行日口径，
 #     比 Seesaa 配信開始日晚约 4-5 天，仅跨年作品年子文件夹可能差一年）。
@@ -312,7 +312,7 @@ def _lookup_seesaa(code: str) -> Optional[Dict[str, str]]:
 
 
 # JavBus 域名列表：官方永久域名在前，其后为站方公告的防屏蔽
-# 备用镜像（2026-12-23 实测 20 番号×5 域名全部成功、解析一致）。
+# 备用镜像（实测 20 番号×5 域名全部成功、解析一致）。
 # 名单可能轮换，某备用域名失效时更新此列表即可。
 JAVBUS_DOMAINS = (
     "www.javbus.com",
@@ -349,7 +349,7 @@ def _javbus_walled(page: Optional[str], final_url: str, status) -> bool:
 def _lookup_javbus(code: str) -> Optional[Dict[str, str]]:
     """JavBus 主查：番号直达详情页（每番号 1 次请求，日文演员名）。
 
-    2026-12-23 实测连续 15 个番号全部 200、无登录/限流，
+    实测连续 15 个番号全部 200、无登录/限流，
     發行日期与 Seesaa 配信開始日同口径。注意该站按语言分流：
     Accept-Language 以 ja 开头会跳年龄验证页（/doc/driver-verify，
     带验证码），用站点本身的繁体中文界面语言 zh-TW 则正常返回
@@ -421,7 +421,7 @@ def _javdb_login_walled(final_url: str, page: Optional[str]) -> bool:
 def _lookup_javdb(code: str) -> Optional[Dict[str, str]]:
     """JavDB 次选：搜索页找番号完全一致的条目，再解析详情页。
 
-    访客额度用完会跳登录页（2026-12-23 实测约 5 个番号后）：
+    访客额度用完会跳登录页（实测约 5 个番号后）：
     识别到登录墙立即放弃、不绕过，本次运行后续番号直接跳过
     JavDB 走 DBJAV，省掉每个番号一次注定失败的请求与等待。
     """
