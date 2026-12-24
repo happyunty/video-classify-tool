@@ -1,0 +1,6 @@
+move_log.csv
+webui.log
+*.bak*
+__pycache__/
+python/
+*.zip
